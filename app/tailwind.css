@@ -1,0 +1,29 @@
+@theme {
+  /* Custom spacing scale */
+
+  --spacing-sm: 0.5rem;   /* 8px */
+  --spacing-md: 1rem;     /* 16px */
+  --spacing-lg: 1.5rem;   /* 24px */
+  --spacing-xl: 2rem;     /* 32px */
+  --spacing-xxl: 3rem;    /* 48px */
+
+  /* Preserve standard text/container max-widths */
+
+  --max-width-sm: 24rem;  /* 384px */
+  --max-width-md: 28rem;  /* 448px */
+  --max-width-lg: 32rem;  /* 512px */
+  --max-width-xl: 36rem;  /* 576px */
+  --max-width-2xl: 42rem; /* 672px */
+  --max-width-3xl: 48rem; /* 768px */
+}
+
+/* Custom Container Utility */
+@utility container {
+  margin-inline: auto;
+  width: min(1180px, calc(100% - 48px));
+  max-width: none;
+
+  @media (max-width: 640px) {
+    width: calc(100% - 36px);
+  }
+}
