@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import HandwritingSignature from "./HandwritingSignature";
 import type { SiteProfile } from "@/lib/portfolio-data";
 import { defaultPortfolioData } from "@/lib/portfolio-data";
 import {
@@ -32,38 +32,6 @@ const techStack = [
 ];
 
 const smoothEase = [0.22, 1, 0.36, 1] as const;
-
-function TypingText({ text, speed = 65 }: { text: string; speed?: number }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!text) return;
-
-    const timer = window.setInterval(() => {
-      setCount((prev) => {
-        if (prev >= text.length) {
-          window.clearInterval(timer);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, speed);
-
-    return () => window.clearInterval(timer);
-  }, [text, speed]);
-
-  return (
-    <span aria-label={text}>
-      <span aria-hidden="true">{text.slice(0, count)}</span>
-      <motion.span
-        aria-hidden="true"
-        animate={{ opacity: [1, 0, 1] }}
-        transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
-        className="ml-1 inline-block h-[0.82em] w-[3px] translate-y-[0.06em] rounded-full bg-emerald-300 align-baseline shadow-[0_0_12px_rgba(110,231,183,0.8)]"
-      />
-    </span>
-  );
-}
 
 export default function Hero({
   profile = defaultPortfolioData.profile,
@@ -118,14 +86,9 @@ export default function Hero({
 
         {/* Name and role */}
         <div className="select-none text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: smoothEase }}
-            className="min-h-[1em] font-(family-name:--font-heading) text-[clamp(2.1rem,5.2vw,4.4rem)] leading-[0.95] font-bold tracking-[0.035em] text-white uppercase drop-shadow-[0_0_30px_rgba(255,255,255,0.18)]"
-          >
-            <TypingText key={profile.name} text={profile.name} />
-          </motion.h1>
+          <h1 className="font-(family-name:--font-heading) text-[clamp(2.1rem,5.2vw,4.4rem)] leading-[0.95] font-bold tracking-[0.035em] text-white uppercase drop-shadow-[0_0_30px_rgba(255,255,255,0.18)]">
+            <HandwritingSignature text={profile.name} />
+          </h1>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}

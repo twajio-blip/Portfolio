@@ -78,11 +78,10 @@ export default function Navbar() {
                 key={label}
                 href={href}
                 onClick={() => setActiveSection(href.slice(1))}
-                className={`nav-link relative py-1 text-sm transition-colors ${
-                  isActive
-                    ? "text-emerald-300"
-                    : "text-white/60 hover:text-white"
-                }`}
+                className={`nav-link relative py-1 text-sm transition-colors ${isActive
+                  ? "text-emerald-300"
+                  : "text-white/60 hover:text-white"
+                  }`}
               >
                 {label}
 
@@ -139,11 +138,10 @@ export default function Navbar() {
                     key={label}
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className={`nav-link text-base transition-colors ${
-                      isActive
-                        ? "text-emerald-300"
-                        : "text-white/60 hover:text-white"
-                    }`}
+                    className={`nav-link text-base transition-colors ${isActive
+                      ? "text-emerald-300"
+                      : "text-white/60 hover:text-white"
+                      }`}
                   >
                     {label}
                     {isActive && (
